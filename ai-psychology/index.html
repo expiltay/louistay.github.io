@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychology, Measurement, and AI | Louis Tay, Purdue University</title>
+    <meta name="description" content="Louis Tay's research on psychology, psychometrics, and AI: AI assessment, formative assessment with AI, machine-learning measurement bias, AI-scored interviews, and what valid, fair AI assessment requires.">
+    <link rel="canonical" href="https://louistay.ai/ai-psychology/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://louistay.ai/ai-psychology/">
+    <meta property="og:title" content="Psychology, measurement, and AI: Louis Tay">
+    <meta property="og:description" content="Louis Tay's research on psychology, psychometrics, and AI: AI assessment, formative assessment with AI, machine-learning measurement bias, AI-scored interviews, and what valid, fair AI assessment requires.">
+    <meta property="og:image" content="https://louistay.ai/og-image.jpg">
+    <meta property="og:site_name" content="Louis Tay">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://louistay.ai/ai-psychology/",
+ "url": "https://louistay.ai/ai-psychology/",
+ "name": "Psychology, Measurement, and AI | Louis Tay, Purdue University",
+ "description": "Louis Tay's research on psychology, psychometrics, and AI: AI assessment, formative assessment with AI, machine-learning measurement bias, AI-scored interviews, and what valid, fair AI assessment requires.",
+ "dateModified": "2026-12-11",
+ "inLanguage": "en",
+ "isPartOf": {
+  "@id": "https://louistay.ai/#website"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Psychology, measurement, and AI"
+ },
+ "author": {
+  "@id": "https://louistay.ai/#person"
+ },
+ "breadcrumb": {
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Louis Tay",
+    "item": "https://louistay.ai/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Psychology, measurement, and AI",
+    "item": "https://louistay.ai/ai-psychology/"
+   }
+  ]
+ }
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #16181d;
+            --ink-2: #3a3f4a;
+            --paper: #faf9f7;
+            --paper-2: #f3f1ec;
+            --accent: #2563eb;
+            --accent-dark: #1e40af;
+            --muted: #5b6474;
+            --divider: #e6e2da;
+            --card-bg: #ffffff;
+            --purdue-gold: #CFB991;
+            --purdue-black: #101820;
+            --night: #0e1116;
+            --night-2: #171b22;
+            --night-line: #2a303b;
+            --night-ink: #eef0f4;
+            --night-muted: #9aa3b2;
+            --radius: 16px;
+            --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+            --shadow-lg: 0 2px 4px rgba(16,24,40,.06), 0 18px 48px rgba(16,24,40,.12);
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 17px; scroll-behavior: smooth; scroll-padding-top: 76px; }
+        body {
+            font-family: var(--sans);
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+        .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 100; }
+        .skip:focus { left: 1rem; top: 1rem; }
+
+        /* ---------- Nav ---------- */
+        .nav {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(250,249,247,.82);
+            backdrop-filter: saturate(160%) blur(14px);
+            -webkit-backdrop-filter: saturate(160%) blur(14px);
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s, box-shadow .3s;
+        }
+        .nav.scrolled { border-bottom-color: var(--divider); box-shadow: 0 4px 20px rgba(16,24,40,.04); }
+        .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: -.01em; }
+        .brand .mono { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #7c3aed); color: #fff; display: grid; place-items: center; font-family: var(--sans); font-size: .8rem; font-weight: 700; letter-spacing: .02em; }
+        .nav ul { list-style: none; display: flex; gap: .25rem; }
+        .nav ul a { text-decoration: none; font-size: .88rem; font-weight: 500; color: var(--ink-2); padding: .45rem .8rem; border-radius: 999px; transition: background .2s, color .2s; }
+        .nav ul a:hover, .nav ul a:focus-visible { background: var(--paper-2); color: var(--ink); }
+        .nav ul a.cta-nav { background: var(--ink); color: #fff; }
+        .nav ul a.cta-nav:hover { background: var(--accent-dark); color: #fff; }
+
+        /* ---------- Hero ---------- */
+        .hero { position: relative; padding: 4.5rem 0 3.5rem; overflow: hidden; }
+        .hero::before, .hero::after {
+            content: ''; position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; z-index: -1; pointer-events: none;
+        }
+        .hero::before { width: 520px; height: 520px; right: -120px; top: -160px; background: radial-gradient(circle, #c7d7fe 0%, transparent 70%); }
+        .hero::after { width: 460px; height: 460px; left: -160px; bottom: -200px; background: radial-gradient(circle, #d7f0ea 0%, transparent 70%); }
+        .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3.5rem; align-items: center; }
+        .eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-dark); }
+        .hero h1 { font-family: var(--serif); font-size: clamp(3rem, 7vw, 5rem); font-weight: 500; line-height: .98; letter-spacing: -.025em; margin: .6rem 0 .9rem; }
+        .hero .role { font-size: 1.02rem; color: var(--muted); margin-bottom: 1.4rem; }
+        .hero .lede { font-family: var(--serif); font-size: 1.6rem; line-height: 1.3; color: var(--ink); margin-bottom: 1rem; font-weight: 500; }
+        .hero .lede em { font-style: italic; color: var(--accent-dark); }
+        .hero p.body { font-size: 1.02rem; color: var(--ink-2); max-width: 36rem; }
+        .hero p.body a { color: var(--accent-dark); font-weight: 600; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s; }
+        .hero p.body a:hover { background-size: 100% 1.5px; }
+        .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.8rem; }
+        .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .78rem 1.2rem; border-radius: 999px; font-weight: 600; font-size: .92rem; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; border: 1px solid transparent; }
+        .btn svg { width: 16px; height: 16px; fill: currentColor; }
+        .btn.primary { background: var(--ink); color: #fff; box-shadow: 0 6px 18px rgba(22,24,29,.18); }
+        .btn.primary:hover { transform: translateY(-2px); background: #000; }
+        .btn.ghost { background: #fff; border-color: var(--divider); color: var(--ink); }
+        .btn.ghost:hover { transform: translateY(-2px); border-color: var(--ink-2); }
+        .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        .portrait { position: relative; justify-self: center; display: grid; place-items: center; width: 320px; height: 320px; }
+        .portrait .ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 200deg, #93c5fd, #a78bfa, #5eead4, #fcd34d, #93c5fd); padding: 3px; animation: spin 24s linear infinite; }
+        .portrait .ring::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--paper); }
+        .portrait .disc { position: absolute; inset: 34px; border-radius: 50%; background: linear-gradient(145deg, #ffffff, #eef2ff); box-shadow: var(--shadow-lg); }
+        .portrait img { position: relative; width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: 0 10px 30px rgba(16,24,40,.18); }
+        .portrait .chip { position: absolute; background: #fff; border: 1px solid var(--divider); border-radius: 999px; padding: .35rem .8rem; font-size: .76rem; font-weight: 600; color: var(--ink-2); box-shadow: var(--shadow); white-space: nowrap; }
+        .portrait .chip b { color: var(--accent-dark); }
+        .portrait .c1 { top: 26px; left: -18px; }
+        .portrait .c2 { top: 150px; right: -96px; }
+        .portrait .c3 { bottom: 22px; left: 6px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.2rem; background: #fff; border: 1px solid var(--divider); border-radius: var(--radius); box-shadow: var(--shadow); }
+        .stats div { padding: 1.25rem 1.4rem; }
+        .stats div + div { border-left: 1px solid var(--divider); }
+        .stats b { display: block; font-family: var(--serif); font-size: 2.1rem; font-weight: 600; line-height: 1; letter-spacing: -.01em; }
+        .stats span { display: block; font-size: .82rem; color: var(--muted); margin-top: .35rem; }
+
+        .expertise { display: flex; flex-wrap: wrap; list-style: none; gap: .5rem; margin-top: 1.6rem; }
+        .expertise li { font-size: .8rem; font-weight: 500; padding: .38rem .85rem; border-radius: 999px; background: #fff; border: 1px solid var(--divider); color: var(--ink-2); }
+
+        /* ---------- Sections ---------- */
+        section.block { padding: 4.5rem 0; }
+        .head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .head h2 { font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 2.8rem); font-weight: 500; line-height: 1.05; letter-spacing: -.02em; margin-top: .35rem; }
+        .head p { color: var(--muted); max-width: 30rem; font-size: .98rem; }
+
+        /* ---------- Research areas ---------- */
+        .areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+        .area { background: #fff; border: 1px solid var(--divider); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
+        .area h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 600; line-height: 1.15; margin-bottom: .5rem; }
+        .area p { font-size: .94rem; color: var(--ink-2); }
+        .area a { color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+        .area a:hover { text-decoration: underline; }
+        @media (max-width: 820px) { .areas { grid-template-columns: 1fr; } }
+
+        /* ---------- Leadership ---------- */
+        .featured-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+        .featured-card { border-radius: var(--radius); padding: 2rem; color: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
+        .featured-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .featured-card::before { content: ''; position: absolute; top: -40%; right: -30%; width: 90%; height: 110%; background: radial-gradient(circle, rgba(255,255,255,.13) 0%, transparent 60%); pointer-events: none; }
+        .featured-card.wam-lab { background: linear-gradient(140deg, #0f3d3a 0%, #0f766e 100%); }
+        .featured-card.wam-lab .stat, .featured-card.wam-lab .featured-label { color: #5eead4; }
+        .featured-card.expiwell { background: linear-gradient(140deg, #0b1222 0%, #1e3a5f 100%); }
+        .featured-card.expiwell .stat, .featured-card.expiwell .featured-label { color: #7cb7ff; }
+        .featured-card.purdue-io { background: linear-gradient(140deg, var(--purdue-black) 0%, #243041 100%); }
+        .featured-card.purdue-io .stat, .featured-card.purdue-io .featured-label { color: var(--purdue-gold); }
+        .featured-card.purdue-io .cta { background: var(--purdue-gold); color: var(--purdue-black); }
+        .featured-card .cta-sub { display: block; margin-top: .9rem; font-size: .86rem; font-weight: 600; color: var(--purdue-gold); text-decoration: none; }
+        .featured-card .cta-sub:hover { text-decoration: underline; }
+        .phd { background: linear-gradient(180deg, #faf8f3 0%, #fff 100%); border-top: 1px solid #ece6d8; }
+        .phd .eyebrow { color: #8a6d3b; }
+        .phd h2 { margin: .3rem 0 1rem; }
+        .phd-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2.6rem; align-items: center; }
+        .phd .actions { margin-top: 1.4rem; }
+        .phd .vcard { color: #fff; }
+        .phd .vcard .series { color: var(--purdue-gold); }
+        .phd p.body { font-size: 1.02rem; color: var(--ink-2); max-width: 36rem; }
+        .phd .dur { right: auto; left: 10px; }
+        .phd .play { left: auto; top: auto; right: 16px; bottom: 16px; margin: 0; width: 52px; height: 52px; }
+        .phd-note { font-size: .88rem; color: var(--muted, #5b6170); margin-top: 1.1rem; }
+        @media (max-width: 860px) { .phd-grid { grid-template-columns: 1fr; } }
+        .featured-card.florea { background: linear-gradient(140deg, #3b1780 0%, #7c3aed 100%); }
+        .featured-card.florea .stat, .featured-card.florea .featured-label { color: #d4c8ff; }
+        .featured-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; margin-bottom: .5rem; font-weight: 700; }
+        .featured-card h3 { font-family: var(--serif); font-size: 1.9rem; font-weight: 600; line-height: 1.1; margin-bottom: .3rem; }
+        .stats-row { display: flex; gap: 2rem; margin: 1rem 0 .3rem; flex-wrap: wrap; }
+        .stat-block .stat { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+        .stat-block .stat-label { font-size: .78rem; color: rgba(255,255,255,.72); margin-top: .1rem; }
+        .featured-card p { font-size: .93rem; color: rgba(255,255,255,.86); margin: .8rem 0; line-height: 1.6; }
+        .featured-card .highlight-list { list-style: none; margin: .3rem 0 1rem; font-size: .88rem; color: rgba(255,255,255,.86); }
+        .featured-card .highlight-list li { padding: .22rem 0 .22rem 1.2rem; position: relative; }
+        .featured-card .highlight-list li::before { content: '→'; position: absolute; left: 0; opacity: .6; }
+        .featured-card .cta { display: inline-flex; align-self: flex-start; align-items: center; gap: .5rem; margin-top: auto; background: #fff; color: #0f172a; padding: .65rem 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .88rem; transition: transform .2s, box-shadow .2s; }
+        .featured-card .cta:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+        .featured-card .cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+        /* ---------- Explainers (dark band) ---------- */
+        .videos { background: var(--night); color: var(--night-ink); position: relative; overflow: hidden; }
+        .videos::before { content: ''; position: absolute; width: 700px; height: 700px; right: -220px; top: -300px; background: radial-gradient(circle, rgba(37,99,235,.28) 0%, transparent 65%); pointer-events: none; }
+        .videos::after { content: ''; position: absolute; width: 600px; height: 600px; left: -260px; bottom: -260px; background: radial-gradient(circle, rgba(124,58,237,.22) 0%, transparent 65%); pointer-events: none; }
+        .videos .wrap { position: relative; z-index: 1; }
+        .videos .eyebrow { color: #8fb4ff; }
+        .videos .head p { color: var(--night-muted); }
+        .videos .head p small { display: block; margin-top: .5rem; font-size: .8rem; opacity: .85; }
+
+        .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: -.4rem 0 1.8rem; }
+        .filters button { font: inherit; font-size: .84rem; font-weight: 600; color: var(--night-muted); background: transparent; border: 1px solid var(--night-line); padding: .45rem .95rem; border-radius: 999px; cursor: pointer; transition: all .2s; }
+        .filters button:hover { color: #fff; border-color: #4b5563; }
+        .filters button[aria-pressed="true"] { background: #fff; color: var(--night); border-color: #fff; }
+        .filters button:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 2px; }
+
+        .feature { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; background: var(--night-2); border: 1px solid var(--night-line); border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; margin-bottom: 1.5rem; transition: border-color .3s, transform .3s; }
+        .feature:hover { border-color: #3d4656; transform: translateY(-3px); }
+        .feature-media { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+        .feature-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+        .feature:hover .feature-media img { transform: scale(1.03); }
+        .feature-body { padding: 2rem 2.2rem; display: flex; flex-direction: column; justify-content: center; }
+        .feature-body .eyebrow { margin-bottom: .6rem; }
+        .feature-body h3 { font-family: var(--serif); font-size: 2.1rem; line-height: 1.08; font-weight: 600; letter-spacing: -.01em; margin-bottom: .8rem; }
+        .feature-body p { color: #c8cdd7; font-size: .97rem; margin-bottom: 1rem; }
+
+        .play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(255,255,255,.94); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .25s, background .25s; }
+        .play svg { width: 24px; height: 24px; fill: var(--night); margin-left: 3px; }
+        .play.big { width: 78px; height: 78px; margin: -39px 0 0 -39px; }
+        .play.big svg { width: 32px; height: 32px; }
+        .js-play:hover .play, .js-play:focus-visible .play { transform: scale(1.1); background: #fff; }
+        .dur { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.78); color: #fff; font-size: .75rem; font-weight: 600; padding: .15rem .45rem; border-radius: 6px; letter-spacing: .02em; }
+
+        .vgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+        .series-panel { grid-template-columns: .9fr 1.4fr; }
+        .series-panel:hover { transform: none; }
+        .parts { display: flex; flex-direction: column; gap: .75rem; padding: 1.2rem; }
+        .part { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; align-items: center; text-decoration: none; color: inherit; padding: .5rem; border-radius: 12px; transition: background .25s; }
+        .part:hover { background: rgba(255,255,255,.05); }
+        .pthumb { position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #000; display: block; }
+        .pthumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+        .part:hover .pthumb img { transform: scale(1.05); }
+        .pthumb .play { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+        .pthumb .play svg { width: 16px; height: 16px; }
+        .pthumb .dur { right: 6px; bottom: 6px; font-size: .7rem; }
+        .ptext { display: flex; flex-direction: column; gap: .15rem; }
+        .pnum { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8fb4ff; }
+        .ptitle { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1.15; }
+        .pblurb { font-size: .84rem; color: #b7bdc9; line-height: 1.5; }
+        .vcard { background: var(--night-2); border: 1px solid var(--night-line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .3s, border-color .3s, opacity .3s; }
+        .vcard:hover { transform: translateY(-4px); border-color: #3d4656; }
+        .vcard.hide { display: none; }
+        .thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+        .vcard:hover .thumb img, .talk:hover .thumb img { transform: scale(1.05); }
+        .vbody { padding: 1.1rem 1.2rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+        .series { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8fb4ff; margin-bottom: .35rem; }
+        .vcard h4 { font-family: var(--serif); font-size: 1.28rem; line-height: 1.15; font-weight: 600; margin-bottom: .5rem; }
+        .vcard p { font-size: .87rem; color: #b7bdc9; line-height: 1.55; margin-bottom: .8rem; }
+        .cite { font-size: .78rem; color: var(--night-muted); margin-top: auto; }
+        .cite em { font-style: italic; }
+        .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+        .tag { font-size: .7rem; font-weight: 600; letter-spacing: .02em; padding: .18rem .55rem; border-radius: 999px; background: rgba(143,180,255,.12); color: #b9ceff; }
+        .js-play:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 3px; }
+        .empty { display: none; color: var(--night-muted); padding: 1rem 0; }
+
+        .subhead { display: flex; justify-content: space-between; align-items: center; margin: 3.2rem 0 1.1rem; gap: 1rem; }
+        .subhead h3 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; }
+        .subhead h3 span { color: var(--night-muted); font-size: 1.1rem; }
+        .scroller-btns { display: flex; gap: .5rem; }
+        .scroller-btns button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--night-line); background: transparent; color: #fff; cursor: pointer; font-size: 1.1rem; transition: background .2s; }
+        .scroller-btns button:hover { background: var(--night-2); }
+        .scroller-btns button:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 2px; }
+
+        .shorts { display: grid; grid-auto-flow: column; grid-auto-columns: 176px; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .8rem; scrollbar-width: thin; scrollbar-color: #3d4656 transparent; }
+        .short { position: relative; aspect-ratio: 9/16; border-radius: 14px; overflow: hidden; background: #000; scroll-snap-align: start; text-decoration: none; color: #fff; border: 1px solid var(--night-line); }
+        .short img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+        .short:hover img { transform: scale(1.05); }
+        .short::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.2) 45%, transparent 70%); }
+        .short .play { width: 44px; height: 44px; margin: -22px 0 0 -22px; z-index: 1; opacity: 0; }
+        .short:hover .play, .short:focus-visible .play { opacity: 1; }
+        .short .play svg { width: 18px; height: 18px; }
+        .stitle { position: absolute; left: .7rem; right: .7rem; bottom: .7rem; z-index: 1; font-size: .8rem; font-weight: 600; line-height: 1.3; }
+
+        .talks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+        .talk { text-decoration: none; color: inherit; }
+        .talk .thumb { border-radius: 12px; border: 1px solid var(--night-line); }
+        .talk h4 { font-size: .92rem; font-weight: 600; margin-top: .65rem; line-height: 1.35; color: #dfe3ea; }
+
+        .more-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2.6rem; }
+        .videos .btn.primary { background: #fff; color: var(--night); box-shadow: none; }
+        .videos .btn.primary:hover { background: #e8edff; }
+        .videos .btn.ghost { background: transparent; border-color: var(--night-line); color: #fff; }
+        .videos .btn.ghost:hover { border-color: #6b7280; }
+
+        /* ---------- Modal player ---------- */
+        .modal { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(6,8,12,.86); backdrop-filter: blur(6px); }
+        .modal.open { display: flex; animation: fade .25s ease; }
+        .modal-inner { width: min(1100px, 100%); }
+        .modal-inner.short-mode { width: min(420px, 100%); }
+        .modal-frame { position: relative; aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+        .short-mode .modal-frame { aspect-ratio: 9/16; max-height: 82vh; margin: 0 auto; }
+        .modal-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .modal-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: #fff; margin-bottom: .8rem; }
+        .modal-bar h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+        .modal-bar a { color: #b9ceff; font-size: .85rem; white-space: nowrap; }
+        .modal-close { background: rgba(255,255,255,.12); color: #fff; border: 0; width: 40px; height: 40px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; flex: none; }
+        .modal-close:hover { background: rgba(255,255,255,.22); }
+        .modal-close:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 2px; }
+        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ---------- Tools ---------- */
+        .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        .tool { display: flex; gap: 1rem; align-items: flex-start; padding: 1.35rem 1.4rem; background: #fff; border: 1px solid var(--divider); border-radius: var(--radius); text-decoration: none; transition: transform .25s, box-shadow .25s, border-color .25s; }
+        .tool:hover, .tool:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: #d4cfc4; }
+        .tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .tool .ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; }
+        .tool .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .tool .title { font-weight: 700; font-size: 1rem; }
+        .tool .desc { font-size: .87rem; color: var(--muted); margin-top: .15rem; }
+        .tool .go { margin-left: auto; color: var(--muted); transition: transform .25s, color .25s; align-self: center; }
+        .tool:hover .go { transform: translateX(4px); color: var(--accent); }
+
+        /* ---------- Books ---------- */
+        .books { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+        .book { display: grid; grid-template-columns: 72px 1fr; gap: 1rem; align-items: center; padding: 1rem; background: #fff; border: 1px solid var(--divider); border-radius: var(--radius); text-decoration: none; transition: transform .25s, box-shadow .25s; }
+        .book:hover, .book:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .book:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .cover { width: 72px; height: 104px; object-fit: cover; border-radius: 3px; box-shadow: 0 1px 2px rgba(16,24,40,.12), 0 8px 18px rgba(16,24,40,.18); border: 1px solid var(--divider); background: #fff; }
+        .book .t { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; line-height: 1.15; }
+        .book .m { font-size: .8rem; color: var(--muted); margin-top: .25rem; }
+
+        /* ---------- Writing ---------- */
+        .writing { background: var(--paper-2); }
+        .linkedin-posts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+        .linkedin-embed { background: var(--card-bg); border: 1px solid var(--divider); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+        .linkedin-embed iframe { display: block; max-width: 100%; }
+        .social-buttons { display: flex; gap: .7rem; flex-wrap: wrap; }
+        .social-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.15rem; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .88rem; transition: transform .2s, box-shadow .2s; color: #fff; }
+        .social-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+        .social-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .social-btn.linkedin { background: #0a66c2; }
+        .social-btn.x { background: #0f1419; }
+        .social-btn.bluesky { background: #0085ff; }
+        .social-btn.youtube { background: #e11d2e; }
+        .social-btn svg { width: 17px; height: 17px; fill: currentColor; }
+
+        /* ---------- Contact / footer ---------- */
+        .contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; background: #fff; border: 1px solid var(--divider); border-radius: 22px; padding: 2.6rem; box-shadow: var(--shadow); }
+        .contact h2 { font-family: var(--serif); font-size: 2.4rem; font-weight: 500; line-height: 1.05; letter-spacing: -.02em; margin: .35rem 0 .6rem; }
+        .contact p { color: var(--muted); }
+        .contact .mail { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; color: var(--accent-dark); text-decoration: none; border-bottom: 2px solid #c7d7fe; transition: border-color .2s; }
+        .contact .mail:hover { border-color: var(--accent-dark); }
+        footer { padding: 3rem 0 3.5rem; text-align: center; color: var(--muted); font-size: .84rem; }
+        footer a { color: var(--muted); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+
+        /* ---------- Reveal ---------- */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.in { opacity: 1; transform: none; }
+        .no-js .reveal { opacity: 1; transform: none; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 960px) {
+            .vgrid { grid-template-columns: repeat(2, 1fr); }
+            .books { grid-template-columns: repeat(2, 1fr); }
+            .feature, .series-panel { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 820px) {
+            .nav ul li:not(.keep) { display: none; }
+            .hero { padding-top: 2.5rem; }
+            .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .portrait { order: -1; width: 250px; height: 250px; }
+            .portrait .disc { inset: 26px; }
+            .portrait img { width: 150px; height: 150px; }
+            .portrait .chip { display: none; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .stats div:nth-child(3) { border-left: 0; }
+            .stats div:nth-child(n+3) { border-top: 1px solid var(--divider); }
+            .featured-grid, .tools, .linkedin-posts, .contact { grid-template-columns: 1fr; }
+            .talks { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 560px) {
+            html { font-size: 16px; }
+            .wrap { padding: 0 1rem; }
+            section.block { padding: 3.2rem 0; }
+            .vgrid, .books, .talks { grid-template-columns: 1fr; }
+            .feature-body { padding: 1.4rem; }
+            .feature-body h3 { font-size: 1.7rem; }
+            .featured-card { padding: 1.5rem; }
+            .contact { padding: 1.6rem; }
+            .contact .mail { font-size: 1.35rem; }
+            .shorts { grid-auto-columns: 150px; }
+            .part { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    
+        /* ---------- Topic pages ---------- */
+        .topic-hero { position: relative; padding: 3.6rem 0 2.4rem; overflow: hidden; }
+        .topic-hero::before { content: ''; position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; z-index: -1; width: 520px; height: 520px; right: -140px; top: -200px; background: radial-gradient(circle, #c7d7fe 0%, transparent 70%); }
+        .crumbs { font-size: .85rem; color: var(--muted); margin-bottom: 1.2rem; }
+        .crumbs a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
+        .topic-hero h1 { font-family: var(--serif); font-size: clamp(2.6rem, 5.5vw, 4.1rem); font-weight: 500; line-height: 1.02; letter-spacing: -.02em; margin: .5rem 0 1rem; max-width: 18ch; }
+        .topic-hero .lede { font-family: var(--serif); font-size: 1.5rem; line-height: 1.3; max-width: 40rem; }
+        .prose { max-width: 46rem; }
+        .prose h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.2rem); font-weight: 500; line-height: 1.1; letter-spacing: -.015em; margin: 2.8rem 0 .8rem; }
+        .prose h2:first-child { margin-top: 0; }
+        .prose p { color: var(--ink-2); font-size: 1.02rem; margin-bottom: 1rem; }
+        .prose a { color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+        .prose a:hover { text-decoration: underline; }
+        .papers { list-style: none; display: grid; gap: .9rem; max-width: 52rem; }
+        .papers li { background: #fff; border: 1px solid var(--divider); border-radius: 12px; padding: 1rem 1.2rem; font-size: .93rem; color: var(--ink-2); }
+        .papers li a { color: var(--accent-dark); font-weight: 600; text-decoration: none; white-space: nowrap; }
+        .papers li a:hover { text-decoration: underline; }
+        .papers li em { font-style: italic; }
+        .areas a.area { text-decoration: none; color: inherit; transition: transform .25s, box-shadow .25s; }
+        .areas a.area:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .areas a.area .go { display: inline-block; margin-top: .6rem; font-size: .88rem; font-weight: 600; color: var(--accent-dark); }
+        .draft-note { background: #fff7e6; border-bottom: 1px solid #f1dfb8; color: #6b4e10; font-size: .85rem; text-align: center; padding: .5rem 1rem; }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <nav class="nav" aria-label="Primary">
+        <div class="wrap">
+            <a href="/" class="brand"><span class="mono" aria-hidden="true">LT</span>Louis Tay</a>
+            <ul>
+                <li><a href="/#research">Research</a></li>
+                <li><a href="/#leadership">Leadership</a></li>
+                <li><a href="/#phd">Students</a></li>
+                <li class="keep"><a href="/#explainers">Explainers</a></li>
+                <li><a href="/#books">Books</a></li>
+                <li class="keep"><a href="/#contact" class="cta-nav">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main">
+        <header class="topic-hero">
+            <div class="wrap">
+                <p class="crumbs"><a href="/">Louis Tay</a> / <a href="/#research">Research</a></p>
+                <div class="eyebrow">Research topic</div>
+                <h1>Psychology, measurement, and AI</h1>
+                <p class="lede">When an AI scores people, it is doing measurement. So the standards of psychometrics apply to it too.</p>
+            </div>
+        </header>
+
+        <section class="block" style="padding-top:1.5rem">
+            <div class="wrap"><div class="prose">
+<h2>New kinds of psychological data</h2>
+<p>Psychology has long relied on surveys, experiments, and test scores. Today much of human behavior also shows up as natural language, social media, audio and video, digital traces, and wearable data. A major direction of my work has been to expand the data psychologists can use and the computational methods for extracting psychologically meaningful information from it.</p>
+<p>These methods change measurement itself: computers can learn mappings between complex behavior and psychological constructs instead of relying only on researcher-specified scoring rules (D&rsquo;Mello, Tay, &amp; Southwell, 2022). But a model that predicts well is not automatically a valid measure, which is why my collaborators and I examine reliability, validity, and generalizability alongside accuracy (Tay, Woo, Hickman, &amp; Saef, 2020).</p>
+<h2>Machine-learning measurement bias</h2>
+<p>Different average scores for different groups are not necessarily bias, and equal averages do not prove there is none. We developed a framework for investigating and mitigating machine-learning measurement bias, showing how bias can enter through the ground truth, the platform, behavior, computed features, and the algorithm itself (Tay et al., 2022). We have since reviewed bias-mitigation methods and examined bias introduced by automatic speech recognition in scored job interviews (Hickman et al., 2024a, 2024b).</p>
+<h2>AI in hiring and assessment</h2>
+<p>Automated video interviews are already used in hiring. Across four samples, models of the Big Five trained on interviewer impressions held up far better than those trained on self-reports (Hickman et al., 2022). We have also studied what AI picks up about authenticity, finding that feeling authentic is not the same as looking authentic (Liou &amp; Tay, 2026), and how age shapes responses to AI-scored interview questions, using LLM personas as a low-cost test bed for improving the questions before human validation (Li, Hou, &amp; Tay, 2026).</p>
+<h2>Assessment when AI writes, takes, and scores the test</h2>
+<p>Generative AI is changing assessment from both sides. People taking a test or survey can now ask an AI for help, and organizations increasingly use AI to write items, run conversational interviews, and score open-ended answers, so two people may no longer take the same test. Our professional standards for testing were written for fixed forms. The questions I am pursuing are what has to stay constant when AI varies the surface of an assessment, how AI assistance changes what a score means, and when AI scoring can and cannot replace human judgment.</p>
+<h2>Toward formative assessment with AI</h2>
+<p>There is also a real opportunity. Formative assessment, meaning frequent, low-stakes assessment that gives people feedback they can use to grow, has long worked better in principle than in practice, largely because it is expensive to deliver and score well (Black &amp; Wiliam, 1998). AI could make it scalable: conversational assessments that adapt to the person, give useful feedback, and track growth over time.</p>
+<p>My hope is to help move assessment from one-time sorting toward helping people improve, in classrooms and in the workplace, without giving up the validity and fairness that make assessment trustworthy in the first place.</p>
+<h2>Fairness and validity beyond AI</h2>
+<p>The same questions apply to traditional tests. In work on graduate admissions, we distinguished bias from score gaps and argued for evaluating fairness and validity together (Woo, LeBreton, Keith, &amp; Tay, 2022). More recently, newer models are being asked to read well-being from short videos, which makes the measurement questions even more pressing (Bui et al., 2026).</p>
+            </div></div>
+        </section>
+
+        <section class="block videos" aria-label="Explainer videos">
+            <div class="wrap">
+                <div class="head">
+                    <div>
+                        <div class="eyebrow">Research Explained</div>
+                        <h2>Watch</h2>
+                    </div>
+                    <p>Short, plain-language explainers.<small>Scripts, visuals, and narration are AI-assisted. The narrator is a synthetic voice.</small></p>
+                </div>
+                <div class="vgrid">
+<a class="vcard js-play" href="https://www.youtube.com/watch?v=VP_gzZJq7oo" data-video="VP_gzZJq7oo" data-title="Different Outputs Aren&#x27;t Always Bias" data-topics="">
+                    <div class="thumb"><img src="https://i.ytimg.com/vi/VP_gzZJq7oo/sddefault.jpg" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="dur">3:24</span></div>
+                    <div class="vbody"><h4>Different Outputs Aren&#x27;t Always Bias</h4><p>Machine-learning measurement bias, part 1 of 3.</p><div class="cite">Tay et al. (2022) · <em>AMPPS</em></div></div>
+                </a>
+<a class="vcard js-play" href="https://www.youtube.com/watch?v=fnE-dqiqhuc" data-video="fnE-dqiqhuc" data-title="Where Does AI Bias Come From?" data-topics="">
+                    <div class="thumb"><img src="https://i.ytimg.com/vi/fnE-dqiqhuc/sddefault.jpg" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="dur">4:09</span></div>
+                    <div class="vbody"><h4>Where Does AI Bias Come From?</h4><p>Machine-learning measurement bias, part 2 of 3.</p><div class="cite">Tay et al. (2022) · <em>AMPPS</em></div></div>
+                </a>
+<a class="vcard js-play" href="https://www.youtube.com/watch?v=pnsD0wiE5to" data-video="pnsD0wiE5to" data-title="The Hard Trade-offs of Fixing AI Bias" data-topics="">
+                    <div class="thumb"><img src="https://i.ytimg.com/vi/pnsD0wiE5to/sddefault.jpg" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="dur">2:15</span></div>
+                    <div class="vbody"><h4>The Hard Trade-offs of Fixing AI Bias</h4><p>Machine-learning measurement bias, part 3 of 3.</p><div class="cite">Tay et al. (2022) · <em>AMPPS</em></div></div>
+                </a>
+<a class="vcard js-play" href="https://www.youtube.com/watch?v=FV52QROnVGg" data-video="FV52QROnVGg" data-title="Can AI Read Your Personality From a Job Interview?" data-topics="">
+                    <div class="thumb"><img src="https://i.ytimg.com/vi/FV52QROnVGg/sddefault.jpg" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="dur">3:07</span></div>
+                    <div class="vbody"><h4>Can AI Read Your Personality From a Job Interview?</h4><p>Automated video interview models of the Big Five across four samples.</p><div class="cite">Hickman et al. (2022) · <em>Journal of Applied Psychology</em></div></div>
+                </a>
+<a class="vcard js-play" href="https://www.youtube.com/watch?v=fbM6BprcQPw" data-video="fbM6BprcQPw" data-title="Can Others Tell If You&#x27;re Being Authentic?" data-topics="">
+                    <div class="thumb"><img src="https://i.ytimg.com/vi/fbM6BprcQPw/sddefault.jpg" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="dur">3:45</span></div>
+                    <div class="vbody"><h4>Can Others Tell If You&#x27;re Being Authentic?</h4><p>Feeling authentic is not the same as looking authentic.</p><div class="cite">Liou &amp; Tay (2026) · <em>Scientific Reports</em></div></div>
+                </a>
+<a class="vcard js-play" href="https://www.youtube.com/watch?v=FMmdy6odMSs" data-video="FMmdy6odMSs" data-title="Would AI Hear Them the Same Way?" data-topics="">
+                    <div class="thumb"><img src="https://i.ytimg.com/vi/FMmdy6odMSs/sddefault.jpg" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="dur">3:09</span></div>
+                    <div class="vbody"><h4>Would AI Hear Them the Same Way?</h4><p>Age, AI-scored interviews, and LLM personas as a test bed.</p><div class="cite">Li, Hou &amp; Tay (2026) · <em>Journal of Business and Psychology</em></div></div>
+                </a>
+<a class="vcard js-play" href="https://www.youtube.com/watch?v=__bW-0pBF-k" data-video="__bW-0pBF-k" data-title="Does Dropping the SAT Remove Bias?" data-topics="">
+                    <div class="thumb"><img src="https://i.ytimg.com/vi/__bW-0pBF-k/sddefault.jpg" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="dur">3:39</span></div>
+                    <div class="vbody"><h4>Does Dropping the SAT Remove Bias?</h4><p>Bias versus score gaps in standardized testing.</p><div class="cite">Woo, LeBreton, Keith &amp; Tay (2022) · <em>Perspectives on Psychological Science</em></div></div>
+                </a>
+<a class="vcard js-play" href="https://www.youtube.com/watch?v=hlz_e4C8sQU" data-video="hlz_e4C8sQU" data-title="Can AI Read Your Well-Being From a Short Video?" data-topics="">
+                    <div class="thumb"><img src="https://i.ytimg.com/vi/hlz_e4C8sQU/sddefault.jpg" alt="" width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="dur">4:04</span></div>
+                    <div class="vbody"><h4>Can AI Read Your Well-Being From a Short Video?</h4><p>Multimodal AI models tested against nine validated surveys.</p><div class="cite">Bui et al. (2026) · <em>ICMI</em></div></div>
+                </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" aria-label="Selected papers">
+            <div class="wrap">
+                <div class="head">
+                    <div>
+                        <div class="eyebrow">Read</div>
+                        <h2>Selected papers</h2>
+                    </div>
+                    <p>For the complete list, see <a href="https://scholar.google.com/citations?hl=en&amp;user=5_1xpscAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" style="color:var(--accent-dark);font-weight:600">Google Scholar</a>.</p>
+                </div>
+                <ul class="papers">
+<li>Tay, L., Woo, S. E., Hickman, L., &amp; Saef, R. (2020). Psychometric and validity issues in machine learning approaches to personality assessment: A focus on social media text mining. <em>European Journal of Personality</em>. <a href="https://doi.org/10.1002/per.2290">doi:10.1002/per.2290</a></li>
+<li>D&rsquo;Mello, S. K., Tay, L., &amp; Southwell, R. (2022). Psychological measurement in the information age: Machine-learned computational models. <em>Current Directions in Psychological Science</em>. <a href="https://doi.org/10.1177/09637214211056906">doi:10.1177/09637214211056906</a></li>
+<li>Tay, L., Woo, S. E., Hickman, L., Booth, B. M., &amp; D&rsquo;Mello, S. K. (2022). A conceptual framework for investigating and mitigating machine-learning measurement bias (MLMB) in psychological assessment. <em>Advances in Methods and Practices in Psychological Science</em>. <a href="https://doi.org/10.1177/25152459211061337">doi:10.1177/25152459211061337</a></li>
+<li>Black, P., &amp; Wiliam, D. (1998). Assessment and classroom learning. <em>Assessment in Education: Principles, Policy &amp; Practice</em>. (Background reading.) <a href="https://doi.org/10.1080/0969595980050102">doi:10.1080/0969595980050102</a></li>
+<li>Hickman, L., Bosch, N., Ng, V., Saef, R., Tay, L., &amp; Woo, S. E. (2022). Automated video interview personality assessments: Reliability, validity, and generalizability investigations. <em>Journal of Applied Psychology</em>. <a href="https://doi.org/10.1037/apl0000695">doi:10.1037/apl0000695</a></li>
+<li>Woo, S. E., LeBreton, J. M., Keith, M. G., &amp; Tay, L. (2022). Bias, fairness, and validity in graduate-school admissions: A psychometric perspective. <em>Perspectives on Psychological Science</em>. <a href="https://doi.org/10.1177/17456916211055374">doi:10.1177/17456916211055374</a></li>
+<li>Hickman, L., Huynh, C., Gass, J., Booth, B. M., Kuruzovich, J., &amp; Tay, L. (2024a). Whither bias goes, I will go: An integrative, systematic review of algorithmic bias mitigation. <em>Journal of Applied Psychology</em>. <a href="https://doi.org/10.1037/apl0001255">doi:10.1037/apl0001255</a></li>
+<li>Hickman, L., Langer, M., Saef, R., &amp; Tay, L. (2024b). Automated speech recognition bias in personnel selection: The case of automatically scored job interviews. <em>Journal of Applied Psychology</em>. <a href="https://doi.org/10.1037/apl0001247">doi:10.1037/apl0001247</a></li>
+<li>Liou, G., &amp; Tay, L. (2026). Comparing behavioral cues of self- versus other-assessed authenticity using automated video interviews. <em>Scientific Reports</em>. <a href="https://doi.org/10.1038/s41598-026-59551-2">doi:10.1038/s41598-026-59551-2</a></li>
+<li>Li, Hou, &amp; Tay (2026). Age-inclusive AI assessments: Testing and refining open-ended prompts with human and LLM-simulated data. <em>Journal of Business and Psychology</em>. <a href="https://doi.org/10.1007/s10869-026-10152-w">doi:10.1007/s10869-026-10152-w</a></li>
+<li>Bui, T., Choi, M., Somji, S., Merzdorf, H., Kong, N., Tay, L., &amp; Jeong, S. (2026). Beyond surveys: Predicting student well-being from open-ended video responses using LLMs. <em>ICMI &rsquo;26</em>. <a href="https://doi.org/10.1145/3776574.3831211">doi:10.1145/3776574.3831211</a></li>
+                </ul>
+                <div class="prose" style="margin-top:1.6rem"><p>Books: <a href="https://www.apa.org/pubs/books/big-data-psychological-research">Big Data in Psychological Research</a> and <a href="https://www.cambridge.org/core/books/technology-and-measurement-around-the-globe/0238BF0428D911075742CA93B7366E75">Technology and Measurement around the Globe</a>. Talk: <a href="https://www.youtube.com/watch?v=CGhaUm6oCuI">Machine Learning Measurement Bias</a>.</p></div>
+            </div>
+        </section>
+
+        <section class="block" aria-label="Other research topics" style="padding-top:1rem">
+            <div class="wrap">
+                <div class="head">
+                    <div>
+                        <div class="eyebrow">Explore</div>
+                        <h2>Other research topics</h2>
+                    </div>
+                </div>
+                <div class="areas">
+                    <a class="area" href="/well-being/"><h3>Well-being and human flourishing</h3><p>What it means to live well, and how to measure it.</p><span class="go">Read more</span></a>
+                    <a class="area" href="/character/"><h3>Character and the positive humanities</h3><p>Doing good, measuring virtue, and the arts and humanities.</p><span class="go">Read more</span></a>
+                    <a class="area" href="/ai-and-flourishing/"><h3>AI and human flourishing</h3><p>Designing and evaluating AI for long-term flourishing.</p><span class="go">Read more</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <p>Louis Tay, William C. Byham Professor of Industrial-Organizational Psychology · <a href="https://www.purdue.edu/hhs/psy/">Purdue Psychology</a> · <a href="mailto:stay@purdue.edu">stay@purdue.edu</a></p>
+        </div>
+    </footer>
+
+    <!-- Video modal -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-inner" id="modal-inner">
+            <div class="modal-bar">
+                <h3 id="modal-title"></h3>
+                <div style="display:flex;align-items:center;gap:1rem">
+                    <a id="modal-yt" href="#" target="_blank" rel="noopener">Open on YouTube ↗</a>
+                    <button class="modal-close" id="modal-close" type="button" aria-label="Close video">×</button>
+                </div>
+            </div>
+            <div class="modal-frame" id="modal-frame"></div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        document.body.classList.remove('no-js');
+
+        // Nav shadow on scroll
+        var nav = document.querySelector('.nav');
+        var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+        window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+        // Reveal on scroll
+        var els = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+            els.forEach(function (el) { io.observe(el); });
+        } else { els.forEach(function (el) { el.classList.add('in'); }); }
+
+        // Topic filters
+        var buttons = document.querySelectorAll('.filters button');
+        var cards = document.querySelectorAll('#explainers .vcard, #explainers .series-panel');
+        var empty = document.getElementById('empty');
+        buttons.forEach(function (b) {
+            b.addEventListener('click', function () {
+                var f = b.getAttribute('data-filter'), shown = 0;
+                buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+                cards.forEach(function (c) {
+                    var ok = f === 'all' || (' ' + c.getAttribute('data-topics') + ' ').indexOf(' ' + f + ' ') > -1;
+                    c.style.display = ok ? '' : 'none';
+                    if (ok) shown++;
+                });
+                empty.style.display = shown ? 'none' : 'block';
+            });
+        });
+
+        // Shorts scroller buttons
+        var sc = document.getElementById('shorts');
+        document.querySelectorAll('[data-scroll]').forEach(function (b) {
+            b.addEventListener('click', function () { sc.scrollBy({ left: +b.getAttribute('data-scroll') * sc.clientWidth * 0.8, behavior: 'smooth' }); });
+        });
+
+        // Modal player (links still work without JS, and with modifier keys)
+        var modal = document.getElementById('modal'), frame = document.getElementById('modal-frame'),
+            inner = document.getElementById('modal-inner'), title = document.getElementById('modal-title'),
+            ytLink = document.getElementById('modal-yt'), closeBtn = document.getElementById('modal-close'), lastFocus = null;
+        function open(id, t, isShort, href) {
+            lastFocus = document.activeElement;
+            title.textContent = t;
+            ytLink.href = href;
+            inner.classList.toggle('short-mode', !!isShort);
+            frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1" title="' + t.replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+            modal.hidden = false; modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            closeBtn.focus();
+        }
+        function close() {
+            modal.classList.remove('open'); modal.hidden = true; frame.innerHTML = '';
+            document.body.style.overflow = '';
+            if (lastFocus) lastFocus.focus();
+        }
+        document.querySelectorAll('.js-play').forEach(function (a) {
+            a.addEventListener('click', function (ev) {
+                if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+                ev.preventDefault();
+                open(a.getAttribute('data-video'), a.getAttribute('data-title'), a.hasAttribute('data-short'), a.href);
+            });
+        });
+        closeBtn.addEventListener('click', close);
+        modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+        document.addEventListener('keydown', function (e) {
+            if (modal.hidden) return;
+            if (e.key === 'Escape') close();
+            if (e.key === 'Tab') { // keep focus inside the dialog
+                var f = [ytLink, closeBtn];
+                if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[1].focus(); }
+                else if (!e.shiftKey && document.activeElement === f[1]) { e.preventDefault(); f[0].focus(); }
+            }
+        });
+    })();
+    </script>
+
+</body>
+</html>
